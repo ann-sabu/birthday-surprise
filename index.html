@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💖</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Comic Sans MS', cursive;
+}
+
+body{
+background:#fff0f5;
+overflow:hidden;
+}
+
+/* PASSWORD SCREEN */
+#passwordScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:#fff0f5;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+
+input{
+padding:10px;
+border-radius:8px;
+border:1px solid pink;
+}
+
+button{
+margin-top:15px;
+padding:8px 15px;
+border:none;
+background:#ff69b4;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* PAGES */
+.page{
+display:none;
+width:100%;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+/* Boxes */
+.box{
+font-size:60px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.box:hover{transform:scale(1.1);}
+.small{font-size:50px;}
+
+h1,h2{margin-bottom:20px;color:#d63384;}
+
+/* PAGE 3 */
+#page3{position:relative;}
+
+.lockBox{
+font-size:75px;
+margin-top:20px;
+cursor:pointer;
+}
+
+#key{
+position:absolute;
+font-size:45px;
+cursor:pointer;
+animation:moveKey 6s infinite alternate linear;
+}
+
+@keyframes moveKey{
+0%{top:20%;left:10%;}
+25%{top:60%;left:70%;}
+50%{top:40%;left:20%;}
+75%{top:70%;left:50%;}
+100%{top:30%;left:80%;}
+}
+
+#teddy{
+position:absolute;
+bottom:20px;
+right:20px;
+font-size:50px;
+cursor:pointer;
+display:none;
+}
+
+#hint{
+position:absolute;
+bottom:90px;
+right:20px;
+font-size:14px;
+color:#555;
+display:none;
+}
+
+/* PAGE 4 */
+#page4{
+background:black;
+color:white;
+position:relative;
+overflow:hidden;
+}
+
+.fire{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s ease-out infinite;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(10);opacity:0;}
+}
+
+#letterText{
+display:none;
+margin-top:20px;
+font-size:20px;
+}
+
+#letterIcon{
+font-size:60px;
+cursor:pointer;
+display:none;
+margin-top:10px;
+}
+
+/* PAGE 5 */
+#page5{
+background:#f5deb3;
+font-family:'Georgia', serif;
+padding:30px;
+overflow:auto;
+}
+
+.letter{
+background:#fff8dc;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.3);
+max-width:500px;
+margin:auto;
+line-height:1.8;
+color:#5a3e1b;
+}
+
+/* Floating hearts */
+.heart{
+position:absolute;
+color:pink;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{bottom:-10px;opacity:0;}
+50%{opacity:1;}
+100%{bottom:100%;opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="passwordScreen">
+<h2>Enter Secret Code 💖</h2>
+<input type="password" id="passInput" placeholder="Enter code">
+<button onclick="checkPass()">Open 💌</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<h1>Hey Chuthy 💕</h1>
+<h2>Do you want a birthday gift?</h2>
+<div class="box" onclick="goPage(2)">🎁</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h2>Oops 😅 This is an empty box!</h2>
+<h2>Try next one</h2>
+<div class="box small" onclick="goPage(3)">🎁</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h2>Catch the key 🔑</h2>
+<div class="lockBox" onclick="freezeKey()">🔒🎁</div>
+<div id="key" onclick="tryOpen()">🗝️</div>
+<div id="teddy" onclick="showHint()">🧸</div>
+<div id="hint">Click the lock to freeze the key 🔒</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1>🎉 HAPPY BIRTHDAY CHUTHY MOL 🎉</h1>
+<div id="letterText">Here is your message 💌</div>
+<div id="letterIcon" onclick="goPage(5)">✉️</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+<div class="letter">
+<h2>My Dear Chuthy 💖</h2>
+<p>Happy Birthday to the most precious soul 🥹✨</p>
+<p>May your life be filled with happiness, warm hugs and beautiful memories 💕</p>
+<p>No matter how different we are, our friendship will always stay strong.</p>
+<p>This is my promise 💌</p>
+</div>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+let keyFrozen=false;
+
+/* Hide all pages initially */
+window.onload = function(){
+document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+};
+
+function checkPass(){
+let pass=document.getElementById('passInput').value;
+
+if(pass==="chuthy2026"){
+document.getElementById('passwordScreen').style.display="none";
+goPage(1);
+document.getElementById('bgMusic').play();
+}else{
+alert("Wrong code 😜");
+}
+}
+
+function goPage(num){
+document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+document.getElementById('page'+num).style.display='flex';
+
+if(num===3){
+setTimeout(()=>{
+document.getElementById('teddy').style.display='block';
+},3000);
+}
+
+if(num===4){
+createFireworks();
+setTimeout(()=>{
+document.getElementById('letterText').style.display='block';
+document.getElementById('letterIcon').style.display='block';
+},5000);
+}
+}
+
+function showHint(){
+document.getElementById('hint').style.display='block';
+}
+
+function freezeKey(){
+document.getElementById('key').style.animation='none';
+keyFrozen=true;
+}
+
+function tryOpen(){
+if(!keyFrozen) return;
+goPage(4);
+}
+
+function createFireworks(){
+let page4=document.getElementById('page4');
+for(let i=0;i<20;i++){
+let fire=document.createElement('div');
+fire.className='fire';
+fire.style.top=Math.random()*100+'%';
+fire.style.left=Math.random()*100+'%';
+fire.style.background=`hsl(${Math.random()*360},100%,50%)`;
+page4.appendChild(fire);
+}
+}
+
+/* Floating hearts */
+setInterval(()=>{
+let heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML='💖';
+heart.style.left=Math.random()*100+'%';
+heart.style.fontSize=(15+Math.random()*25)+'px';
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},700);
+
+</script>
+
+</body>
+</html>
